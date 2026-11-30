@@ -1,7 +1,12 @@
+
 package com.revature.project1.repository.entity;
 
 import jakarta.persistence.*;
+import java.math.BigDecimal;
+import java.time.OffsetDateTime;
 
+@Entity
+@Table(name = "transactions")
 public class Transaction {
 
     @Id
@@ -9,36 +14,52 @@ public class Transaction {
     @Column(name = "transaction_id")
     private Long transactionId;
 
-    @Column(name = "account_number", nullable = false)
-    private Long accountNumber;
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(
+            name = "account_number",
+            referencedColumnName = "account_number",
+            nullable = false
+    )
+    private Account account;
 
-    // possible types are WITHDRAWAL, DEPOSIT, and TRANSFER
-    @Column(name = "type", nullable = false, length = 10)
-    private String type;
+    @Column(name = "transaction_type", nullable = false, length = 20)
+    private String transactionType;
 
-    @Column(name = "amount", nullable = false)
-    private Long amount;
+    @Column(nullable = false, precision = 15, scale = 2)
+    private BigDecimal amount;
 
-    @Column(name = "user_id", nullable = false)
-    private Long userId ;
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "user_id", nullable = false)
+    private User user;
 
-    @Column(name = "time_stamp", nullable = false, length = 100)
-    private String timeStamp;
+    @Column(name = "transaction_timestamp", nullable = false)
+    private OffsetDateTime transactionTimestamp;
 
     // Constructors
-    public Transaction(){
 
+    public Transaction() {
     }
 
-    public Transaction(Long accountNumber, String type, Long amount, Long userId, String timeStamp) {
-        this.accountNumber = accountNumber;
-        this.type = type;
+    public Transaction(Account account, String transactionType,
+                       BigDecimal amount, User user) {
+
+        this.account = account;
+        this.transactionType = transactionType;
         this.amount = amount;
-        this.userId = userId;
-        this.timeStamp = timeStamp;
+        this.user = user;
+    }
+
+    // Automatically set timestamp before inserting
+
+    @PrePersist
+    public void prePersist() {
+        if (transactionTimestamp == null) {
+            transactionTimestamp = OffsetDateTime.now();
+        }
     }
 
     // Getters and Setters
+
     public Long getTransactionId() {
         return transactionId;
     }
@@ -47,43 +68,44 @@ public class Transaction {
         this.transactionId = transactionId;
     }
 
-    public Long getAccountNumber() {
-        return accountNumber;
+    public Account getAccount() {
+        return account;
     }
 
-    public void setAccountNumber(Long accountNumber) {
-        this.accountNumber = accountNumber;
+    public void setAccount(Account account) {
+        this.account = account;
     }
 
-    public String getType() {
-        return type;
+    public String getTransactionType() {
+        return transactionType;
     }
 
-    public void setType(String type) {
-        this.type = type;
+    public void setTransactionType(String transactionType) {
+        this.transactionType = transactionType;
     }
 
-    public Long getAmount() {
+    public BigDecimal getAmount() {
         return amount;
     }
 
-    public void setAmount(Long amount) {
+    public void setAmount(BigDecimal amount) {
         this.amount = amount;
     }
 
-    public Long getUserId() {
-        return userId;
+    public User getUser() {
+        return user;
     }
 
-    public void setUserId(Long userId) {
-        this.userId = userId;
+    public void setUser(User user) {
+        this.user = user;
     }
 
-    public String getTimeStamp() {
-        return timeStamp;
+    public OffsetDateTime getTransactionTimestamp() {
+        return transactionTimestamp;
     }
 
-    public void setTimeStamp(String timeStamp) {
-        this.timeStamp = timeStamp;
+    public void setTransactionTimestamp(
+            OffsetDateTime transactionTimestamp) {
+        this.transactionTimestamp = transactionTimestamp;
     }
 }
