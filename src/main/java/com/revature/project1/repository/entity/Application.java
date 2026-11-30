@@ -1,40 +1,59 @@
+
 package com.revature.project1.repository.entity;
 
 import jakarta.persistence.*;
-
 import java.time.OffsetDateTime;
 
 @Entity
 @Table(name = "applications")
 public class Application {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "application_id")
     private Long applicationId;
 
-    @Column(name = "user_id", nullable = false)
-    private Long userId;
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "user_id", nullable = false)
+    private User user;
 
-    // possible statuses are APPROVED, DENIED, and PENDING
     @Column(name = "status", nullable = false, length = 10)
-    private String status;
+    private String status = "PENDING";
 
-    @Column(name = "employee_id", nullable = false)
-    private Long employeeId;
+    @ManyToOne(fetch = FetchType.LAZY, optional = true)
+    @JoinColumn(name = "employee_id", nullable = true)
+    private User employee;
 
-    @Column(name = "time_stamp", nullable = false, length = 100)
-    private String  timeStamp;
+    @Column(name = "application_timestamp", nullable = false)
+    private OffsetDateTime timeStamp;
 
     // Constructors
-    public Application(){}
 
-    // TODO: for when you need a new app, will generate a time stamp in here and auto populate the status to PENDING
-    public Application(Long userId) {
-        this.userId = userId;
+    public Application() {
+    }
+
+    public Application(User user) {
+        this.user = user;
         this.status = "PENDING";
     }
 
+    public Application(User user, String status, User employee) {
+        this.user = user;
+        this.status = status;
+        this.employee = employee;
+    }
+
+    // Lifecycle callback
+
+    @PrePersist
+    public void prePersist() {
+        if (timeStamp == null) {
+            timeStamp = OffsetDateTime.now();
+        }
+    }
+
     // Getters and Setters
+
     public Long getApplicationId() {
         return applicationId;
     }
@@ -43,12 +62,12 @@ public class Application {
         this.applicationId = applicationId;
     }
 
-    public Long getUserId() {
-        return userId;
+    public User getUser() {
+        return user;
     }
 
-    public void setUserId(Long userId) {
-        this.userId = userId;
+    public void setUser(User user) {
+        this.user = user;
     }
 
     public String getStatus() {
@@ -59,19 +78,19 @@ public class Application {
         this.status = status;
     }
 
-    public Long getEmployeeId() {
-        return employeeId;
+    public User getEmployee() {
+        return employee;
     }
 
-    public void setEmployeeId(Long employeeId) {
-        this.employeeId = employeeId;
+    public void setEmployee(User employee) {
+        this.employee = employee;
     }
 
-    public String  getTimeStamp() {
+    public OffsetDateTime getTimeStamp() {
         return timeStamp;
     }
 
-    public void setTimeStamp(String timeStamp) {
+    public void setTimeStamp(OffsetDateTime timeStamp) {
         this.timeStamp = timeStamp;
     }
 }

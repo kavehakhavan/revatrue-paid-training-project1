@@ -40,7 +40,7 @@ public class User {
     @OneToMany(mappedBy = "user", fetch = FetchType.LAZY)
     private Set<Transaction> transactions = new HashSet<>();
 
-    @OneToMany(mappedBy = "applicant", fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "user", fetch = FetchType.LAZY)
     private Set<Application> applications = new HashSet<>();
 
     @OneToMany(mappedBy = "employee", fetch = FetchType.LAZY)
