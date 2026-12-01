@@ -6,14 +6,14 @@ import java.math.BigDecimal;
 public class AccountResponseDTO {
 
     private Long accountId;
-    private String accountNumber;
-    private BigDecimal balance;
+    private Long accountNumber;
+    private Double balance;
 
     // Constructors
     public AccountResponseDTO() {
     }
 
-    public AccountResponseDTO(String accountNumber, BigDecimal balance, Long accountId) {
+    public AccountResponseDTO(Long accountNumber, Double balance, Long accountId) {
         this.accountNumber = accountNumber;
         this.balance = balance;
         this.accountId = accountId;
@@ -28,19 +28,19 @@ public class AccountResponseDTO {
         this.accountId = accountId;
     }
 
-    public String getAccountNumber() {
+    public Long getAccountNumber() {
         return accountNumber;
     }
 
-    public void setAccountNumber(String accountNumber) {
+    public void setAccountNumber(Long accountNumber) {
         this.accountNumber = accountNumber;
     }
 
-    public BigDecimal getBalance() {
+    public Double getBalance() {
         return balance;
     }
 
-    public void setBalance(BigDecimal balance) {
+    public void setBalance(Double balance) {
         this.balance = balance;
     }
 }

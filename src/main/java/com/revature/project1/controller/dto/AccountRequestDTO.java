@@ -1,7 +1,7 @@
 
 package com.revature.project1.controller.dto;
 
-import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.*;
 
 import java.math.BigDecimal;
 
@@ -9,22 +9,22 @@ public class AccountRequestDTO {
 
     private Long accountId;
 
-    @NotBlank(message = "Account number is required")
+    @NotNull(message = "Account number is required")
     private Long accountNumber;
 
-    @NotBlank(message = "Balance is required")
-    private BigDecimal balance;
+    @NotNull(message = "Balance is required")
+    private Double balance;
 
     // Constructors
     public AccountRequestDTO() {
     }
 
-    public AccountRequestDTO(Long accountNumber, BigDecimal balance) {
+    public AccountRequestDTO(Long accountNumber, Double balance) {
         this.accountNumber = accountNumber;
         this.balance = balance;
     }
 
-    public AccountRequestDTO(Long accountId, Long accountNumber, BigDecimal balance) {
+    public AccountRequestDTO(Long accountId, Long accountNumber, Double balance) {
         this.accountId = accountId;
         this.accountNumber = accountNumber;
         this.balance = balance;
@@ -47,11 +47,11 @@ public class AccountRequestDTO {
         this.accountNumber = accountNumber;
     }
 
-    public BigDecimal getBalance() {
+    public Double getBalance() {
         return balance;
     }
 
-    public void setBalance(BigDecimal balance) {
+    public void setBalance(Double balance) {
         this.balance = balance;
     }
 }
