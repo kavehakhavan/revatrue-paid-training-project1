@@ -7,5 +7,4 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/api/account-owners")
 public class AccountOwnerController {
-
 }

@@ -66,4 +66,22 @@ public class AccountService {
         return accounts;
     }
 
+    // gets all accounts for userId
+    @Transactional
+    public List<AccountResponseDTO> getAllAccountsFor(Long userId) {
+        ArrayList<AccountResponseDTO> accounts = new ArrayList<AccountResponseDTO>();
+
+        List<Account> tempAcc = accountRepository.findAll();
+
+        for(int i = 0; i < tempAcc.size(); i++) {
+            accounts.add(new AccountResponseDTO(
+                    tempAcc.get(i).getAccountNumber(),
+                    tempAcc.get(i).getBalance(),
+                    tempAcc.get(i).getAccountId()
+            ));
+        }
+
+        return accounts;
+    }
+
 }

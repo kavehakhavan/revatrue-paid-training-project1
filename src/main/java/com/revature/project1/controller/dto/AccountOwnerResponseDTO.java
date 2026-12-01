@@ -13,6 +13,11 @@ public class AccountOwnerResponseDTO {
     public AccountOwnerResponseDTO() {
     }
 
+    public AccountOwnerResponseDTO(Long accountId, Long userId) {
+        this.accountId = accountId;
+        this.userId = userId;
+    }
+
     public AccountOwnerResponseDTO(Long ownerRecordId, Long accountId, Long userId) {
         this.ownerRecordId = ownerRecordId;
         this.accountId = accountId;
