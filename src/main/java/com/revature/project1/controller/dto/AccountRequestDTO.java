@@ -10,21 +10,21 @@ public class AccountRequestDTO {
     private Long accountId;
 
     @NotNull(message = "Account number is required")
-    private Long accountNumber;
+    private String accountNumber;
 
     @NotNull(message = "Balance is required")
-    private Double balance;
+    private BigDecimal balance;
 
     // Constructors
     public AccountRequestDTO() {
     }
 
-    public AccountRequestDTO(Long accountNumber, Double balance) {
+    public AccountRequestDTO(String accountNumber, BigDecimal balance) {
         this.accountNumber = accountNumber;
         this.balance = balance;
     }
 
-    public AccountRequestDTO(Long accountId, Long accountNumber, Double balance) {
+    public AccountRequestDTO(Long accountId, String accountNumber, BigDecimal balance) {
         this.accountId = accountId;
         this.accountNumber = accountNumber;
         this.balance = balance;
@@ -39,19 +39,19 @@ public class AccountRequestDTO {
         this.accountId = accountId;
     }
 
-    public Long getAccountNumber() {
+    public String getAccountNumber() {
         return accountNumber;
     }
 
-    public void setAccountNumber(Long accountNumber) {
+    public void setAccountNumber(String accountNumber) {
         this.accountNumber = accountNumber;
     }
 
-    public Double getBalance() {
+    public BigDecimal getBalance() {
         return balance;
     }
 
-    public void setBalance(Double balance) {
+    public void setBalance(BigDecimal balance) {
         this.balance = balance;
     }
 }

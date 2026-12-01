@@ -1,4 +1,3 @@
-
 package com.revature.project1.service;
 
 import com.revature.project1.controller.dto.AccountRequestDTO;
@@ -8,6 +7,9 @@ import com.revature.project1.repository.entity.Account;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Service
 public class AccountService {
     private final AccountRepository accountRepository;
@@ -16,6 +18,7 @@ public class AccountService {
         this.accountRepository = accountRepository;
     }
 
+    // creates an account
     @Transactional
     public AccountResponseDTO addAccount(AccountRequestDTO request) {
 
@@ -32,6 +35,7 @@ public class AccountService {
         );
     }
 
+    // gets an account by id
     @Transactional
     public AccountResponseDTO getAccount(Long id) {
         Account found = accountRepository.findById(id)
@@ -42,6 +46,24 @@ public class AccountService {
                 found.getBalance(),
                 found.getAccountId()
         );
+    }
+
+    // gets all accounts
+    @Transactional
+    public List<AccountResponseDTO> getAllAccounts() {
+        ArrayList<AccountResponseDTO> accounts = new ArrayList<AccountResponseDTO>();
+
+        List<Account> tempAcc = accountRepository.findAll();
+
+        for(int i = 0; i < tempAcc.size(); i++) {
+            accounts.add(new AccountResponseDTO(
+                    tempAcc.get(i).getAccountNumber(),
+                    tempAcc.get(i).getBalance(),
+                    tempAcc.get(i).getAccountId()
+            ));
+        }
+
+        return accounts;
     }
 
 }

@@ -1,4 +1,3 @@
-
 package com.revature.project1.controller;
 
 import com.revature.project1.controller.dto.AccountRequestDTO;
@@ -9,6 +8,8 @@ import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/accounts")
@@ -29,5 +30,10 @@ public class AccountController {
     @GetMapping("/{id}")
     public ResponseEntity<AccountResponseDTO> getAccount(@PathVariable Long id) {
         return ResponseEntity.ok(accountService.getAccount(id));
+    }
+
+    @GetMapping("/all")
+    public ResponseEntity<List<AccountResponseDTO>> getAllAccounts() {
+        return ResponseEntity.ok(accountService.getAllAccounts());
     }
 }
