@@ -5,27 +5,37 @@ import java.math.BigDecimal;
 
 public class TransactionRequestDTO {
 
-    private String accountNumber;
+    private Long accountId;
     private String transactionType;
     private BigDecimal amount;
+    private Long userId;
+    private Long toAccountId;
+
 
     public TransactionRequestDTO() {
     }
 
-    public TransactionRequestDTO(String accountNumber,
-                                 String transactionType,
-                                 BigDecimal amount) {
-        this.accountNumber = accountNumber;
+    public TransactionRequestDTO(Long accountId, String transactionType, BigDecimal amount, Long userId) {
+        this.accountId = accountId;
         this.transactionType = transactionType;
         this.amount = amount;
+        this.userId = userId;
     }
 
-    public String getAccountNumber() {
-        return accountNumber;
+    public TransactionRequestDTO(Long accountId, String transactionType, BigDecimal amount, Long userId, Long toAccountId) {
+        this.accountId = accountId;
+        this.transactionType = transactionType;
+        this.amount = amount;
+        this.userId = userId;
+        this.toAccountId = toAccountId;
     }
 
-    public void setAccountNumber(String accountNumber) {
-        this.accountNumber = accountNumber;
+    public Long getAccountId() {
+        return accountId;
+    }
+
+    public void setAccountId(Long accountId) {
+        this.accountId = accountId;
     }
 
     public String getTransactionType() {
@@ -42,5 +52,21 @@ public class TransactionRequestDTO {
 
     public void setAmount(BigDecimal amount) {
         this.amount = amount;
+    }
+
+    public Long getUserId() {
+        return userId;
+    }
+
+    public void setUserId(Long userId) {
+        this.userId = userId;
+    }
+
+    public Long getToAccountId() {
+        return toAccountId;
+    }
+
+    public void setToAccountId(Long toAccountId) {
+        this.toAccountId = toAccountId;
     }
 }

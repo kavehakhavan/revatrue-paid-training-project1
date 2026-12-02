@@ -1,16 +1,17 @@
 package com.revature.project1.service;
 
-import com.revature.project1.controller.dto.AccountResponseDTO;
-import com.revature.project1.repository.entity.Account;
-import com.revature.project1.repository.entity.User;
+import com.revature.project1.controller.dto.*;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
-import com.revature.project1.controller.dto.AccountOwnerRequestDTO;
-import com.revature.project1.controller.dto.AccountOwnerResponseDTO;
 import com.revature.project1.repository.AccountOwnerRepository;
 import com.revature.project1.repository.entity.AccountOwner;
+
+import com.revature.project1.repository.UserRepository;
+import com.revature.project1.repository.entity.User;
+
+import com.revature.project1.repository.AccountRepository;
+import com.revature.project1.repository.entity.Account;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -18,21 +19,29 @@ import java.util.List;
 @Service
 public class AccountOwnerService {
     private final AccountOwnerRepository accOwnerRepo;
+    private final AccountRepository accountRepository;
+    private final UserRepository userRepository;
 
-    public AccountOwnerService(AccountOwnerRepository accOwnerRepo) {
+    public AccountOwnerService(AccountOwnerRepository accOwnerRepo, AccountRepository accountRepository, UserRepository userRepository) {
         this.accOwnerRepo = accOwnerRepo;
+        this.accountRepository = accountRepository;
+        this.userRepository = userRepository;
     }
 
-    // TODO: create a new accountOwner
+    // create a new accountOwner
     @Transactional
-    public AccountOwner createAccountOwner(Account newAccount, User user) {
+    public AccountOwnerResponseDTO createAccountOwner(Long accountId, Long userId) {
         AccountOwner newAccOwner = new AccountOwner();
-        newAccOwner.setAccount(newAccount);
-        newAccOwner.setUser(user);
+        newAccOwner.setAccount(accountRepository.getReferenceById(accountId));
+        newAccOwner.setUser(userRepository.getReferenceById(userId));
 
         AccountOwner saved = accOwnerRepo.save(newAccOwner);
 
-        return saved;
+        return new AccountOwnerResponseDTO(
+                saved.getOwnerRecordId(),
+                saved.getAccount().getAccountId(),
+                saved.getUser().getUserId()
+        );
     }
 
     @Transactional

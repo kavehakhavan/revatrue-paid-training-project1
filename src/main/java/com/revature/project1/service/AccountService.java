@@ -4,6 +4,17 @@ import com.revature.project1.controller.dto.AccountRequestDTO;
 import com.revature.project1.controller.dto.AccountResponseDTO;
 import com.revature.project1.repository.AccountRepository;
 import com.revature.project1.repository.entity.Account;
+
+// AccountOwner
+import com.revature.project1.controller.dto.AccountOwnerRequestDTO;
+import com.revature.project1.controller.dto.AccountOwnerResponseDTO;
+import com.revature.project1.repository.entity.AccountOwner;
+
+// Transactions
+import com.revature.project1.controller.dto.TransactionRequestDTO;
+import com.revature.project1.controller.dto.TransactionResponseDTO;
+import com.revature.project1.repository.entity.Transaction;
+
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -13,6 +24,7 @@ import java.util.List;
 @Service
 public class AccountService {
     private final AccountRepository accountRepository;
+    private Long nextAccountNumber = new Long(100005);
 
     public AccountService(AccountRepository accountRepository) {
         this.accountRepository = accountRepository;
@@ -25,6 +37,8 @@ public class AccountService {
         Account newAccount = new Account();
         newAccount.setAccountNumber(request.getAccountNumber());
         newAccount.setBalance(request.getBalance());
+        newAccount.setAccountNumber(nextAccountNumber.toString());
+        nextAccountNumber++;
 
         Account saved = accountRepository.save(newAccount);
 
@@ -33,6 +47,62 @@ public class AccountService {
                 saved.getBalance(),
                 saved.getAccountId()
         );
+    }
+
+    // makes a deposit
+    @Transactional
+    public AccountResponseDTO makeDeposit(TransactionRequestDTO transactionReq){
+        Account found = accountRepository.findById(transactionReq.getAccountId())
+                .orElseThrow(() -> new IllegalArgumentException(("Account not found: " + transactionReq.getAccountId())));
+
+        found.setBalance(found.getBalance().add(transactionReq.getAmount()));
+
+        return new AccountResponseDTO(
+                found.getAccountNumber(),
+                found.getBalance(),
+                found.getAccountId()
+        );
+    }
+
+    // make a withdrawal
+    public AccountResponseDTO makeWithdrawal(TransactionRequestDTO transactionReq){
+        Account found = accountRepository.findById(transactionReq.getAccountId())
+                .orElseThrow(() -> new IllegalArgumentException(("Account not found: " + transactionReq.getAccountId())));
+
+        found.setBalance(found.getBalance().subtract(transactionReq.getAmount()));
+
+        return new AccountResponseDTO(
+                found.getAccountNumber(),
+                found.getBalance(),
+                found.getAccountId()
+        );
+    }
+
+    // TEST: make a transfer
+    public List<AccountResponseDTO> makeTransfer(TransactionRequestDTO transactionReq){
+        Account foundFrom = accountRepository.findById(transactionReq.getAccountId())
+                .orElseThrow(() -> new IllegalArgumentException(("Account not found: " + transactionReq.getAccountId())));
+
+        Account foundTo = accountRepository.findById(transactionReq.getToAccountId())
+                .orElseThrow(() -> new IllegalArgumentException(("Account not found: " + transactionReq.getToAccountId())));
+
+        foundFrom.setBalance(foundFrom.getBalance().subtract(transactionReq.getAmount()));
+        foundTo.setBalance(foundFrom.getBalance().add(transactionReq.getAmount()));
+
+        ArrayList<AccountResponseDTO> changedAccounts = new ArrayList<AccountResponseDTO>();
+        changedAccounts.add(new AccountResponseDTO(
+                foundFrom.getAccountNumber(),
+                foundFrom.getBalance(),
+                foundFrom.getAccountId())
+        );
+        changedAccounts.add(new AccountResponseDTO(
+                foundTo.getAccountNumber(),
+                foundTo.getBalance(),
+                foundTo.getAccountId())
+        );
+
+
+        return changedAccounts;
     }
 
     // gets an account by id

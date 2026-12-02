@@ -8,26 +8,41 @@ public class TransactionResponseDTO {
 
     private Long transactionId;
     private String accountNumber;
+    private Long accountId;
     private String transactionType;
     private BigDecimal amount;
     private Long userId;
     private OffsetDateTime transactionTimestamp;
+    private Long toAccountId;
 
     public TransactionResponseDTO() {
     }
 
     public TransactionResponseDTO(Long transactionId,
                                   String accountNumber,
+                                  Long accountId,
                                   String transactionType,
                                   BigDecimal amount,
                                   Long userId,
                                   OffsetDateTime transactionTimestamp) {
         this.transactionId = transactionId;
         this.accountNumber = accountNumber;
+        this.accountId = accountId;
         this.transactionType = transactionType;
         this.amount = amount;
         this.userId = userId;
         this.transactionTimestamp = transactionTimestamp;
+    }
+
+    public TransactionResponseDTO(Long transactionId, String accountNumber, Long accountId, String transactionType, BigDecimal amount, Long userId, OffsetDateTime transactionTimestamp, Long toAccountId) {
+        this.transactionId = transactionId;
+        this.accountNumber = accountNumber;
+        this.accountId = accountId;
+        this.transactionType = transactionType;
+        this.amount = amount;
+        this.userId = userId;
+        this.transactionTimestamp = transactionTimestamp;
+        this.toAccountId = toAccountId;
     }
 
     public Long getTransactionId() {
@@ -38,12 +53,12 @@ public class TransactionResponseDTO {
         this.transactionId = transactionId;
     }
 
-    public String getAccountNumber() {
-        return accountNumber;
+    public Long getAccountId() {
+        return accountId;
     }
 
-    public void setAccountNumber(String accountNumber) {
-        this.accountNumber = accountNumber;
+    public void setAccountId(Long accountId) {
+        this.accountId = accountId;
     }
 
     public String getTransactionType() {
@@ -76,5 +91,21 @@ public class TransactionResponseDTO {
 
     public void setTransactionTimestamp(OffsetDateTime transactionTimestamp) {
         this.transactionTimestamp = transactionTimestamp;
+    }
+
+    public Long getToAccountId() {
+        return toAccountId;
+    }
+
+    public void setToAccountId(Long toAccountId) {
+        this.toAccountId = toAccountId;
+    }
+
+    public String getAccountNumber() {
+        return accountNumber;
+    }
+
+    public void setAccountNumber(String accountNumber) {
+        this.accountNumber = accountNumber;
     }
 }
