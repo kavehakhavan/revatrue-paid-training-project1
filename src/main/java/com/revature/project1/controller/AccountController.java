@@ -43,17 +43,18 @@ public class AccountController {
         this.transactionService = transactionService;
     }
 
-    // creates an account
-    // TEST: create a matching AccountOwner
+    // creates an Account and creates the matching AccountOwners
     @PostMapping
     public ResponseEntity<List<Object>> createAccount(@Valid @RequestBody AccountRequestDTO request) {
+        // must provide a user to create an account
         if(request.getUserIds() == null) {
-            // must provide a new user to create an account
             return null;
         }
 
+        // list of newly created rows
         ArrayList<Object> newRows = new ArrayList<>();
 
+        // create the account
         AccountResponseDTO response = accountService.addAccount(request);
         newRows.add(response);
         request.setAccountId(response.getAccountId());
@@ -94,18 +95,22 @@ public class AccountController {
         return ResponseEntity.ok(accounts);
     }
 
-    // TEST: make deposit, withdrawal or transfer and create transaction
+    // make deposit, withdrawal or transfer and create the correct Transaction
     @PatchMapping("/{accountId}")
-    public ResponseEntity<List<AccountResponseDTO>> deposit(@PathVariable Long accountId, @Valid @RequestBody TransactionRequestDTO request) {
+    public ResponseEntity<List<Object>> doTransaction(@PathVariable Long accountId, @Valid @RequestBody TransactionRequestDTO request) {
         // if making a deposit or withdrawal
-        if(request.getToAccountId() == null) {
+        ArrayList<Object> updatedRows = new ArrayList<>();
+
+        if(!request.getTransactionType().toLowerCase().equals("transfer")) {
             if(request.getTransactionType().toLowerCase().equals("deposit")){
-                accountService.makeDeposit(request);
-                transactionService.createTransaction(request);
+                updatedRows.add(accountService.makeDeposit(request));
+                updatedRows.add(transactionService.createTransaction(request));
+                return ResponseEntity.ok(updatedRows);
             }
             else if(request.getTransactionType().toLowerCase().equals("withdrawal")){
-                accountService.makeWithdrawal(request);
-                transactionService.createTransaction(request);
+                updatedRows.add(accountService.makeWithdrawal(request));
+                updatedRows.add(transactionService.createTransaction(request));
+                return ResponseEntity.ok(updatedRows);
             }
             else {
                 // not a valid type
@@ -113,27 +118,40 @@ public class AccountController {
             }
         }
         else{
+            // for making transfers
             if(request.getTransactionType().toLowerCase().equals("transfer")) {
-                accountService.makeTransfer(request);
-                transactionService.createTransaction(new TransactionRequestDTO(
+                if(request.getToAccountId() == null){
+                    return null;
+                }
+
+                List updatedAccounts = new ArrayList<>(accountService.makeTransfer(request));
+
+                //add updatedAccounts to updatedRows
+                updatedRows.addAll(updatedAccounts);
+
+                updatedRows.add(transactionService.createTransaction(new TransactionRequestDTO(
                         request.getAccountId(),
                         "TRANSFER_OUT",
                         request.getAmount(),
                         request.getUserId()
-                ));
-                transactionService.createTransaction(new TransactionRequestDTO(
+                )));
+                updatedRows.add(transactionService.createTransaction(new TransactionRequestDTO(
                         request.getToAccountId(),
                         "TRANSFER_IN",
                         request.getAmount(),
                         request.getUserId()
-                ));
+                )));
+                return ResponseEntity.ok(updatedRows);
             }
-
             // not a valid type
-            return null;
         }
 
         return null;
     }
 
+    // add new owner onto an account
+    @PostMapping("/{accountId}/{userId}")
+    public ResponseEntity<AccountOwnerResponseDTO> addOwner(@PathVariable Long accountId, @PathVariable Long userId) {
+        return ResponseEntity.ok(accOwnerServ.createAccountOwner(accountId, userId));
+    }
 }
