@@ -14,10 +14,12 @@ import com.revature.project1.repository.entity.AccountOwner;
 import com.revature.project1.controller.dto.TransactionRequestDTO;
 import com.revature.project1.controller.dto.TransactionResponseDTO;
 import com.revature.project1.repository.entity.Transaction;
-
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -33,6 +35,10 @@ public class AccountService {
     // creates an account
     @Transactional
     public AccountResponseDTO addAccount(AccountRequestDTO request) {
+
+        if(request.getBalance().compareTo(BigDecimal.ZERO) < 0) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Balance can not be less than 0.");
+        }
 
         Account newAccount = new Account();
         newAccount.setAccountNumber(request.getAccountNumber());

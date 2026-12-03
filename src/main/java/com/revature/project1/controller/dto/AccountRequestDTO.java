@@ -12,7 +12,6 @@ public class AccountRequestDTO {
 
     @NotNull(message = "Balance is required")
     private BigDecimal balance;
-
     private List<Long> userIds;
 
     // Constructors

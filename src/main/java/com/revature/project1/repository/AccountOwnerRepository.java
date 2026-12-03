@@ -15,4 +15,10 @@ public interface AccountOwnerRepository extends JpaRepository<AccountOwner, Long
             nativeQuery = true
             )
     List<AccountOwner> findByUserid(@Param("id") Long id);
+
+    @Query(
+            value = "SELECT * from account_owners WHERE account_id = :accountId AND user_id = :userId",
+            nativeQuery = true
+    )
+    Optional<AccountOwner> findByAccountidAndUserid(@Param("accountId") Long accountId, @Param("userId") Long userId);
 }

@@ -59,4 +59,16 @@ public class AccountOwnerService {
 
         return accounts;
     }
+
+    @Transactional
+    public AccountOwnerResponseDTO getAccountOwnerByAccountAndUser(Long accountId, Long userId) {
+        AccountOwner found = accOwnerRepo.findByAccountidAndUserid(accountId, userId)
+                .orElseThrow(() -> new IllegalArgumentException(("User: " + userId + " does not have access to account: " + accountId)));
+
+        return new AccountOwnerResponseDTO(
+                found.getOwnerRecordId(),
+                found.getAccount().getAccountId(),
+                found.getUser().getUserId()
+        );
+    }
 }
