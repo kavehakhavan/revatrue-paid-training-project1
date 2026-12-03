@@ -221,4 +221,10 @@ public class AccountController {
 
         return ResponseEntity.ok(accounts);
     }
+
+    // deletes an account
+    @DeleteMapping("/{accountId}")
+    public ResponseEntity<AccountResponseDTO> deleteAccount(@PathVariable Long accountId) {
+        return ResponseEntity.ok(accountService.deleteAccount(accountId));
+    }
 }

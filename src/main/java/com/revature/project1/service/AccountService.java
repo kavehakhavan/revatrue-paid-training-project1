@@ -83,7 +83,7 @@ public class AccountService {
         );
     }
 
-    // TEST: make a transfer
+    // make a transfer
     public List<AccountResponseDTO> makeTransfer(TransactionRequestDTO transactionReq){
         Account foundFrom = accountRepository.findById(transactionReq.getAccountId())
                 .orElseThrow(() -> new IllegalArgumentException(("Account not found: " + transactionReq.getAccountId())));
@@ -157,6 +157,21 @@ public class AccountService {
         }
 
         return accounts;
+    }
+
+    // delete an account
+    @Transactional
+    public AccountResponseDTO deleteAccount(Long accountId){
+        Account found = accountRepository.findById(accountId)
+                .orElseThrow(() -> new IllegalArgumentException(("Account not found: " + accountId)));
+
+        accountRepository.delete(found);
+
+        return new AccountResponseDTO(
+                found.getAccountNumber(),
+                found.getBalance(),
+                found.getAccountId()
+        );
     }
 
 }
