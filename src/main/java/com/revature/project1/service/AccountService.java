@@ -26,7 +26,7 @@ import java.util.List;
 @Service
 public class AccountService {
     private final AccountRepository accountRepository;
-    private Long nextAccountNumber = new Long(100005);
+    //private Long nextAccountNumber = new Long(100005);
 
     public AccountService(AccountRepository accountRepository) {
         this.accountRepository = accountRepository;
@@ -41,10 +41,9 @@ public class AccountService {
         }
 
         Account newAccount = new Account();
-        newAccount.setAccountNumber(request.getAccountNumber());
         newAccount.setBalance(request.getBalance());
-        newAccount.setAccountNumber(nextAccountNumber.toString());
-        nextAccountNumber++;
+        //newAccount.setAccountNumber(nextAccountNumber.toString());
+        //nextAccountNumber++;
 
         Account saved = accountRepository.save(newAccount);
 
@@ -93,7 +92,7 @@ public class AccountService {
                 .orElseThrow(() -> new IllegalArgumentException(("Account not found: " + transactionReq.getToAccountId())));
 
         foundFrom.setBalance(foundFrom.getBalance().subtract(transactionReq.getAmount()));
-        foundTo.setBalance(foundFrom.getBalance().add(transactionReq.getAmount()));
+        foundTo.setBalance(foundTo.getBalance().add(transactionReq.getAmount()));
 
         ArrayList<AccountResponseDTO> changedAccounts = new ArrayList<AccountResponseDTO>();
         changedAccounts.add(new AccountResponseDTO(

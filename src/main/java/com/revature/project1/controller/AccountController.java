@@ -171,8 +171,6 @@ public class AccountController {
                     }
                 }
 
-
-
                 List updatedAccounts = new ArrayList<>(accountService.makeTransfer(request));
 
                 //add updatedAccounts to updatedRows

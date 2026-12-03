@@ -1,6 +1,9 @@
 
 package com.revature.project1.repository.entity;
 
+import org.hibernate.annotations.Generated;
+import org.hibernate.generator.EventType;
+
 import jakarta.persistence.*;
 import java.math.BigDecimal;
 import java.util.HashSet;
@@ -15,9 +18,10 @@ public class Account {
     @Column(name = "account_id")
     private Long accountId;
 
-    @Column(name = "account_number", nullable = false,
+    @Generated(event = EventType.INSERT)
+    @Column(name = "account_number", nullable = false, updatable = false,
             unique = true, length = 30)
-    private String accountNumber;
+    private Long accountNumber;
 
     @Column(name = "balance", nullable = false,
             precision = 15, scale = 2)
@@ -34,7 +38,7 @@ public class Account {
     public Account() {
     }
 
-    public Account(String accountNumber, BigDecimal balance) {
+    public Account(Long accountNumber, BigDecimal balance) {
         this.accountNumber = accountNumber;
         this.balance = balance;
     }
@@ -50,11 +54,11 @@ public class Account {
     }
 
     public String getAccountNumber() {
-        return accountNumber;
+        return accountNumber.toString();
     }
 
     public void setAccountNumber(String accountNumber) {
-        this.accountNumber = accountNumber;
+        this.accountNumber = Long.parseLong(accountNumber);
     }
 
     public BigDecimal getBalance() {
