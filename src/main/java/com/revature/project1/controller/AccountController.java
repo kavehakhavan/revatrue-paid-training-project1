@@ -264,4 +264,14 @@ public class AccountController {
         );
     }
 
+    // Permanently delete an account
+    @DeleteMapping("/{accountId}")
+    public ResponseEntity<AccountResponseDTO> deleteAccount(
+            @PathVariable Long accountId) {
+
+        return ResponseEntity.ok(
+                accountService.deleteAccount(accountId)
+        );
+    }
+
 }

@@ -293,4 +293,17 @@ public class AccountService {
                 account.getStatus()
         );
     }
+
+    // Permanently delete an account
+    @Transactional
+    public AccountResponseDTO deleteAccount(Long accountId) {
+
+        Account found = findAccountEntity(accountId);
+
+        AccountResponseDTO response = convertToResponseDTO(found);
+
+        accountRepository.delete(found);
+
+        return response;
+    }
 }
