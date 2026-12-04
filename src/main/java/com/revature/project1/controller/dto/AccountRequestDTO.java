@@ -12,6 +12,7 @@ public class AccountRequestDTO {
     private BigDecimal balance;
     private List<Long> userIds;
 
+
     // Constructors
     public AccountRequestDTO() {
     }

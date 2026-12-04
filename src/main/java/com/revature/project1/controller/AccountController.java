@@ -116,17 +116,48 @@ public class AccountController {
                     throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "The provided users must exist.");
                 }
             }
-            // user must have access
-            try{
-                AccountOwnerResponseDTO check = accOwnerServ.getAccountOwnerByAccountAndUser(request.getAccountId(), request.getUserId());
-                if(check == null || check.getOwnerRecordId() == null || check.getOwnerRecordId() < 0){
-                    throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Owner Record Id for User: " + request.getUserId() + " and Account: " + request.getAccountId() + " was not found.");
+//            // user must have access
+//            try{
+//                AccountOwnerResponseDTO check = accOwnerServ.getAccountOwnerByAccountAndUser(request.getAccountId(), request.getUserId());
+//                if(check == null || check.getOwnerRecordId() == null || check.getOwnerRecordId() < 0){
+//                    throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Owner Record Id for User: " + request.getUserId() + " and Account: " + request.getAccountId() + " was not found.");
+//                }
+//            }
+//            catch(IllegalArgumentException e) {
+//                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage());
+//            }
+            // Retrieve the user's role
+            UserResponseDTO transactionUser = userService.getUserById(request.getUserId());
+
+            // Admins can access all accounts.
+            // Other users must own the account.
+            if (!"ADMIN".equals(transactionUser.getRole())) {
+
+                try {
+                    AccountOwnerResponseDTO check =
+                            accOwnerServ.getAccountOwnerByAccountAndUser(
+                                    request.getAccountId(),
+                                    request.getUserId()
+                            );
+
+                    if (check == null ||
+                            check.getOwnerRecordId() == null ||
+                            check.getOwnerRecordId() < 0) {
+
+                        throw new ResponseStatusException(
+                                HttpStatus.FORBIDDEN,
+                                "User does not have access to this account."
+                        );
+                    }
+
+                } catch (IllegalArgumentException e) {
+                    throw new ResponseStatusException(
+                            HttpStatus.FORBIDDEN, e.getMessage()
+                    );
                 }
             }
-            catch(IllegalArgumentException e) {
-                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage());
-            }
         }
+
 
 
         // if making a deposit or withdrawal
@@ -221,4 +252,16 @@ public class AccountController {
 
         return ResponseEntity.ok(accounts);
     }
+
+    // Cancel an account (Admin only)
+    @PatchMapping("/{accountId}/cancel")
+    public ResponseEntity<AccountResponseDTO> cancelAccount(
+            @PathVariable Long accountId,
+            @RequestParam Long adminId) {
+
+        return ResponseEntity.ok(
+                accountService.cancelAccount(accountId, adminId)
+        );
+    }
+
 }

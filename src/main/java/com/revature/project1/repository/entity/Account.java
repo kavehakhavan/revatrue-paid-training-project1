@@ -27,6 +27,9 @@ public class Account {
             precision = 15, scale = 2)
     private BigDecimal balance = BigDecimal.ZERO;
 
+    @Column(name = "status", nullable = false, length = 10)
+    private String status = "ACTIVE";
+
     @OneToMany(mappedBy = "account", fetch = FetchType.LAZY)
     private Set<AccountOwner> accountOwners = new HashSet<>();
 
@@ -83,5 +86,13 @@ public class Account {
 
     public void setTransactions(Set<Transaction> transactions) {
         this.transactions = transactions;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
     }
 }
